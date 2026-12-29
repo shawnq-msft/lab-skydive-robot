@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08111c" />
+    <title>Skydive Lab · Robotics simulator</title>
+    <script type="module" crossorigin src="./assets/index-CGSSbLTz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-HTD56-CG.css">
+  </head>
+  <body>
+    <header>
+      <h1><i data-lucide="layers"></i> Skydive Lab</h1>
+      <nav aria-label="Robot scenes">
+        <button data-scene="Arm">
+          <small>01</small
+          ><svg viewBox="0 0 32 32">
+            <path
+              d="M3 28h19l-4-5H7zM9 23 6 11l5-6 13 4 3 5-5 2-3-4-7-1 2 12M24 16l1 4m-3 0h7l1 4m-8-4-1 4"
+            />
+            <circle cx="9" cy="9" r="2" />
+          </svg>
+          Arm
+        </button>
+        <button data-scene="Quadruped">
+          <small>02</small
+          ><svg viewBox="0 0 32 32">
+            <path
+              d="m3 9 21 1 4 5-3 3H7zM8 18l-4 5 3 5h3m3-10-3 5 3 4m7-9 3 5-2 5h3m2-10 3 4-2 5h3M19 13h4"
+            />
+          </svg>
+          Quadruped
+        </button>
+        <button data-scene="Humanoid">
+          <small>03</small
+          ><svg viewBox="0 0 32 32">
+            <rect x="12" y="2" width="8" height="5" rx="2" />
+            <path d="m5 20 2-9 6-2h6l6 2 2 9M11 14l-1 15h4l2-9 2 9h4l-1-15" />
+          </svg>
+          Humanoid
+        </button>
+      </nav>
+      <div class="system"><span class="dot"></span>Simulation</div>
+      <button id="estop"><i data-lucide="square"></i> E-STOP</button>
+    </header>
+    <main>
+      <section class="left">
+        <section class="viewport">
+          <div class="stage">
+            <canvas aria-label="3D simulation. Drag to orbit, scroll to zoom, click a target."></canvas>
+            <h2><small id="number"></small><span id="title"></span></h2>
+            <div class="tools">
+              <button title="Restore camera" aria-label="Restore camera" id="camera">
+                <i data-lucide="camera"></i>
+              </button>
+              <button title="Pause physics" aria-label="Pause physics" id="pause">
+                <i data-lucide="pause"></i>
+              </button>
+              <button title="Advance one 2 ms step" aria-label="Step forward" id="step" disabled>
+                <i data-lucide="step-forward"></i>
+              </button>
+              <button title="Reset scene" aria-label="Reset scene" id="reset">
+                <i data-lucide="rotate-ccw"></i>
+              </button>
+            </div>
+            <div id="notice" role="status"></div>
+            <div id="banner">Loading MuJoCo…</div>
+            <div class="controls">
+              <div class="joystick">
+                <div class="stick" id="left" role="group"><b></b></div>
+                <span id="left-label"></span>
+              </div>
+              <div class="actions">
+                <div class="summary" id="summary"></div>
+                <div id="buttons">
+                  <button id="open"><i data-lucide="move-horizontal"></i>Open</button>
+                  <button id="close"><i data-lucide="grip"></i>Close</button>
+                  <button id="balance" hidden>Balance stand</button>
+                  <button id="grasp" class="primary" hidden>Pick up</button>
+                  <button id="stop"><i data-lucide="square"></i><span>Stop</span></button>
+                </div>
+              </div>
+              <div class="joystick">
+                <div class="stick" id="right" role="group"><b></b></div>
+                <span id="right-label"></span>
+              </div>
+            </div>
+          </div>
+          <div class="status">
+            <strong id="section"></strong>
+            <div id="planning">
+              <button id="plan" title="Set a Cartesian target in meters">Plan</button>
+              <button id="execute" disabled><i data-lucide="play"></i>Execute</button>
+              <input
+                id="progress"
+                type="range"
+                aria-label="Trajectory slider"
+                min="0"
+                max="100"
+                value="100"
+                disabled
+              />
+            </div>
+            <div id="readout"></div>
+          </div>
+        </section>
+        <div class="voice panel">
+          <span class="mic"><i data-lucide="mic-off"></i></span>
+          <strong>Voice Live</strong>
+          <div class="voice-detail"><strong>Local control</strong><span id="hint"></span></div>
+          <button id="help" title="Controls and shortcuts" aria-label="Controls and shortcuts">
+            <i data-lucide="keyboard"></i>
+          </button>
+        </div>
+      </section>
+      <aside>
+        <section class="panel connection">
+          <button id="skydive" aria-label="Skydive connection status">
+            <span class="switch"></span>Skydive off
+          </button>
+          <button id="baseline" title="Apply a local velocity sample for three seconds, not model output">
+            <i data-lucide="activity"></i><span>Test trim</span>
+          </button>
+        </section>
+        <section class="panel log">
+          <div class="log-head">
+            <h3>Command stream</h3>
+            <button id="follow">✓ Follow live</button>
+          </div>
+          <div class="rows" tabindex="0" aria-label="Command history"></div>
+          <section class="telemetry">
+            <div>
+              <strong><span class="dot"></span>Measured</strong><output id="clock">0.000 s</output>
+            </div>
+            <output id="measurement"></output>
+          </section>
+        </section>
+        <section class="panel editor">
+          <div>
+            <h3 id="action">Action goal</h3>
+            <span>Simulation only</span>
+          </div>
+          <div class="channel">
+            <label for="json" id="channel"></label><code id="topic"></code>
+            <button id="refresh" title="New message template" aria-label="New message template">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+          <div class="schema"><code id="schema"></code><small>DRAFT / JSON</small></div>
+          <textarea id="json" spellcheck="false" maxlength="2048" aria-label="JSON draft"></textarea>
+          <output id="preview-text" role="status" hidden></output>
+          <div class="send">
+            <button id="preview" class="primary">Preview</button
+            ><button id="publish" disabled>Send goal</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+    <dialog id="instructions">
+      <h3>Local simulation</h3>
+      <p>
+        Skydive is not connected. This page does not capture audio or send images. <b>Test trim</b> adds a
+        three-second local input, labeled TEST, so you can steer against a moving baseline.
+      </p>
+      <p>
+        Use both sticks together, or <kbd>W A S D</kbd> and <kbd>↑ ↓ ← →</kbd>. Release to remove only your
+        input. <kbd>Space</kbd> stops motion. E-STOP freezes physics until manually released.
+      </p>
+      <p>
+        <b>Arm</b> · Click the top of the cube to preview a path. Execute, close the fingers, then select a
+        tray, execute and open. The slider inspects the path without moving the arm.
+      </p>
+      <p>
+        <b>Quadruped</b> · Steer around the cones, through the gate and into the yellow box. Use the left
+        stick for travel and strafe, right for turning.
+      </p>
+      <p>
+        <b>Humanoid</b> · Walk near the bench. Once stable, click the top of the car or book, then pick up.
+        Turn or walk to face the basket or shelf, select a landing point and place. Drag the background to
+        orbit; scroll to zoom.
+      </p>
+      <form method="dialog"><button class="primary">Got it</button></form>
+    </dialog>
+    <dialog id="coordinates">
+      <form>
+        <h3>Plan a path</h3>
+        <p>Tool center in meters · World frame</p>
+        <div class="coordinates">
+          <label>X<input required type="number" min="-0.56" max="0.83" step="0.001" /></label>
+          <label>Y<input required type="number" min="-0.72" max="0.72" step="0.001" /></label>
+          <label>Z<input required type="number" min="0.044" max="0.74" step="0.001" /></label>
+        </div>
+        <button id="cancel" type="button">Cancel</button>
+        <button class="primary">Preview path</button>
+      </form>
+    </dialog>
+  </body>
+</html>
