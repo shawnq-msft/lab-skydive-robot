@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#08111c" />
-    <title>Skydive Lab · Robotics simulator</title>
-    <script type="module" crossorigin src="./assets/index-CGSSbLTz.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-HTD56-CG.css">
+    <title>VoiceLive for Robot</title>
+    <script type="module" crossorigin src="./assets/index-BB6XFcQs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DKsqL57J.css">
   </head>
   <body>
     <header>
-      <h1><i data-lucide="layers"></i> Skydive Lab</h1>
+      <h1><i data-lucide="layers"></i> VoiceLive for Robot</h1>
       <nav aria-label="Robot scenes">
         <button data-scene="Arm">
           <small>01</small
@@ -76,7 +76,11 @@
                   <button id="open"><i data-lucide="move-horizontal"></i>Open</button>
                   <button id="close"><i data-lucide="grip"></i>Close</button>
                   <button id="balance" hidden>Balance stand</button>
-                  <button id="grasp" class="primary" hidden>Pick up</button>
+                  <button id="car" hidden>Car</button>
+                  <button id="book" hidden>Book</button>
+                  <button id="basket" hidden>Basket</button>
+                  <button id="shelf" hidden>Shelf</button>
+                  <button id="grasp" class="primary" hidden disabled>Pick up</button>
                   <button id="stop"><i data-lucide="square"></i><span>Stop</span></button>
                 </div>
               </div>
@@ -172,12 +176,12 @@
       </p>
       <p>
         <b>Quadruped</b> · Steer around the cones, through the gate and into the yellow box. Use the left
-        stick for travel and strafe, right for turning.
+        stick for travel and strafe, right for turning. Cones can slide or tip. Contact spoils a clean run.
       </p>
       <p>
-        <b>Humanoid</b> · Walk near the bench. Once stable, click the top of the car or book, then pick up.
-        Turn or walk to face the basket or shelf, select a landing point and place. Drag the background to
-        orbit; scroll to zoom.
+        <b>Humanoid</b> · Walk toward the bench and release the stick. When standing, choose Car or Book, wait
+        for alignment and press Pick up. Choose Basket or Shelf, then press Place when aligned. You can also
+        click the object or destination in the scene. Move or turn if a target is out of reach.
       </p>
       <form method="dialog"><button class="primary">Got it</button></form>
     </dialog>
