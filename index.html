@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#08111c" />
     <title>VoiceLive for Robot</title>
-    <script type="module" crossorigin src="./assets/index-BB6XFcQs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DKsqL57J.css">
+    <script type="module" crossorigin src="./assets/index-DJ5FE4U5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C_MlRIpW.css">
   </head>
   <body>
     <header>
@@ -92,6 +92,11 @@
           </div>
           <div class="status">
             <strong id="section"></strong>
+            <div id="gestures" role="group" aria-label="Gestures" hidden>
+              <button id="Wave" disabled><i data-lucide="hand"></i>Wave</button>
+              <button id="Dance" disabled><i data-lucide="music"></i>Dance</button>
+              <button id="Cheer" disabled><i data-lucide="sparkles"></i>Cheer</button>
+            </div>
             <div id="planning">
               <button id="plan" title="Set a Cartesian target in meters">Plan</button>
               <button id="execute" disabled><i data-lucide="play"></i>Execute</button>
@@ -181,7 +186,9 @@
       <p>
         <b>Humanoid</b> · Walk toward the bench and release the stick. When standing, choose Car or Book, wait
         for alignment and press Pick up. Choose Basket or Shelf, then press Place when aligned. You can also
-        click the object or destination in the scene. Move or turn if a target is out of reach.
+        click the object or destination in the scene. Move or turn if a target is out of reach. When standing
+        with empty hands at rest, choose Wave, Dance or Cheer. Press the same gesture again or move a stick to
+        cancel.
       </p>
       <form method="dialog"><button class="primary">Got it</button></form>
     </dialog>
