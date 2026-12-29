@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#08111c" />
     <title>VoiceLive for Robot</title>
-    <script type="module" crossorigin src="./assets/index-DKO9shyC.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-E-8iNgYC.css">
+    <script type="module" crossorigin src="./assets/index-Z4hGzm6V.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DC-VndZD.css">
   </head>
   <body>
     <header>
@@ -46,7 +46,6 @@
     <main>
       <section class="left">
         <section class="viewport">
-          <div id="blueprints" role="group" aria-label="Building guide" hidden></div>
           <div class="stage">
             <canvas aria-label="3D simulation. Drag to orbit, scroll to zoom, click a target."></canvas>
             <h2><small id="number"></small><span id="title"></span></h2>
@@ -74,7 +73,6 @@
               <div class="actions">
                 <div class="summary" id="summary"></div>
                 <div id="buttons">
-                  <button id="next-block" class="primary" hidden disabled></button>
                   <button id="open"><i data-lucide="move-horizontal"></i>Open</button>
                   <button id="close"><i data-lucide="grip"></i>Close</button>
                   <button id="balance" hidden>Balance stand</button>
@@ -129,6 +127,7 @@
           <button id="skydive" aria-label="Skydive connection status">
             <span class="switch"></span>Skydive off
           </button>
+          <output id="gap" hidden></output>
           <button id="baseline" title="Apply a local velocity sample for three seconds, not model output">
             <i data-lucide="activity"></i><span>Test trim</span>
           </button>
@@ -170,19 +169,18 @@
     <dialog id="instructions">
       <h3>Local simulation</h3>
       <p>
-        Skydive is not connected. This page does not capture audio or send images. <b>Test trim</b> adds a
-        three-second local input, labeled TEST, so you can steer against a moving baseline.
+        Skydive is not connected. This page does not capture audio or send images. On the walking robots,
+        <b>Test trim</b> adds a three-second local input, labeled TEST.
       </p>
       <p>
         Use both sticks together, or <kbd>W A S D</kbd> and <kbd>↑ ↓ ← →</kbd>. Release to remove only your
         input. <kbd>Space</kbd> stops motion. E-STOP freezes physics until manually released.
       </p>
       <p>
-        <b>Arm</b> · Pick a building and follow the highlighted Pick and Place steps, or choose Free. Tap a
-        block to lift it, then tap the grid or a flat block to build. Tap either end of the beam to add a
-        turret. Take stacks apart from the top. Changing guides keeps the blocks; Reset starts over. Use Plan
-        or tap empty space with an empty grip to preview a path, inspect it with the slider, then Execute. The
-        sticks, Open and Close interrupt assisted motion.
+        <b>Arm</b> · Left stick: X / Y. Right stick: height and rotation. Open and Close control the jaws. Tap
+        a surface to preview X / Y at the current height, or use Plan to enter X / Y / Z in meters. Execute
+        moves directly to that point without lifting, avoiding obstacles or operating the jaws. Steer to
+        cancel. The grid is only a visual reference.
       </p>
       <p>
         <b>Quadruped</b> · Steer around the cones, through the gate and into the yellow box. Use the left
@@ -199,8 +197,8 @@
     </dialog>
     <dialog id="coordinates">
       <form>
-        <h3>Plan a path</h3>
-        <p>Tool center in meters · World frame</p>
+        <h3>Plan a straight move</h3>
+        <p>Tool center in meters · World frame · No automatic clearance</p>
         <div class="coordinates">
           <label>X<input required type="number" min="-0.56" max="0.83" step="0.001" /></label>
           <label>Y<input required type="number" min="-0.72" max="0.72" step="0.001" /></label>
