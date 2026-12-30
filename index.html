@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#08111c" />
     <title>VoiceLive for Robot</title>
-    <script type="module" crossorigin src="./assets/index-Z4hGzm6V.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DC-VndZD.css">
+    <script type="module" crossorigin src="./assets/index-hfrXAvwn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D1ef4BWn.css">
   </head>
   <body>
     <header>
@@ -48,9 +48,11 @@
         <section class="viewport">
           <div class="stage">
             <canvas aria-label="3D simulation. Drag to orbit, scroll to zoom, click a target."></canvas>
+            <div class="hand-view" id="top-view" hidden><span>Top · X / Y</span></div>
+            <div class="hand-view" id="side-view" hidden><span>Side · X / Z</span></div>
             <h2><small id="number"></small><span id="title"></span></h2>
             <div class="tools">
-              <button title="Restore camera" aria-label="Restore camera" id="camera">
+              <button title="Restore camera" aria-label="Restore camera" id="restore-camera">
                 <i data-lucide="camera"></i>
               </button>
               <button title="Pause physics" aria-label="Pause physics" id="pause">
@@ -78,6 +80,8 @@
                   <button id="balance" hidden>Balance stand</button>
                   <button id="car" hidden>Car</button>
                   <button id="book" hidden>Book</button>
+                  <button id="camera" hidden>Camera</button>
+                  <button id="case" hidden>Case</button>
                   <button id="basket" hidden>Basket</button>
                   <button id="shelf" hidden>Shelf</button>
                   <button id="grasp" class="primary" hidden disabled>Pick up</button>
@@ -169,6 +173,10 @@
     <dialog id="instructions">
       <h3>Local simulation</h3>
       <p>
+        <b>Hand views</b> · Top shows X / Y, Side shows X / Z at the hand. The 50 mm cross marks the grip
+        center. Both views track the gripper or the humanoid's right hand independently of the main camera.
+      </p>
+      <p>
         Skydive is not connected. This page does not capture audio or send images. On the walking robots,
         <b>Test trim</b> adds a three-second local input, labeled TEST.
       </p>
@@ -187,11 +195,11 @@
         stick for travel and strafe, right for turning. Cones can slide or tip. Contact spoils a clean run.
       </p>
       <p>
-        <b>Humanoid</b> · Walk toward the bench and release the stick. When standing, choose Car or Book, wait
-        for alignment and press Pick up. Choose Basket or Shelf, then press Place when aligned. You can also
-        click the object or destination in the scene. Move or turn if a target is out of reach. When standing
-        with empty hands at rest, choose Wave, Dance or Cheer. Press the same gesture again or move a stick to
-        cancel.
+        <b>Humanoid</b> · Walk toward the bench and release the stick. When standing, select an item, wait for
+        alignment and press Pick up. Choose Basket for the car or camera, Shelf for the book or case, then
+        press Place when aligned. You can also click the object or destination in the scene. Move or turn if a
+        target is out of reach. When standing with empty hands at rest, choose Wave, Dance or Cheer. Press the
+        same gesture again or move a stick to cancel.
       </p>
       <form method="dialog"><button class="primary">Got it</button></form>
     </dialog>
