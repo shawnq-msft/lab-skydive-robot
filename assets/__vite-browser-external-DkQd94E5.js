@@ -1,1 +1,0 @@
-import{t as e}from"./physics.worker-8SM93-h3.js";var t=/* @__PURE__ */ e(((e,t)=>{t.exports={}}));export default t();
